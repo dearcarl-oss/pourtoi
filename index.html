@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0c0912" />
+    <meta name="description" content="Quelques mots rien que pour toi." />
+    <meta property="og:title" content="Pour ma Gnanhi❤️" />
+    <meta property="og:description" content="J’ai quelques trucs à te dire…" />
+    <title>Pour ma Gnanhi❤️</title>
+    <style>
+      :root {
+        --night: #0c0912;
+        --night-soft: #15101e;
+        --panel: rgba(31, 22, 41, 0.72);
+        --paper: #fff4ed;
+        --text: #f9eae4;
+        --muted: #c6aeb5;
+        --red: #ee496d;
+        --red-deep: #b92753;
+        --gold: #f5c7a9;
+        --line: rgba(255, 230, 224, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+        background: var(--night);
+      }
+
+      body {
+        color: var(--text);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      button {
+        font: inherit;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      .love-page {
+        position: relative;
+        display: grid;
+        min-height: 100svh;
+        align-items: center;
+        justify-items: center;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 46px 22px 68px;
+        background:
+          radial-gradient(circle at 50% 125%, rgba(164, 35, 80, 0.28), transparent 47%),
+          linear-gradient(145deg, #0c0912 0%, #15101e 55%, #0e0a14 100%);
+      }
+
+      .love-page.finished {
+        align-items: start;
+      }
+
+      .night-glow {
+        position: absolute;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        filter: blur(90px);
+        opacity: 0.18;
+        pointer-events: none;
+      }
+
+      .glow-one {
+        top: -210px;
+        right: -150px;
+        background: #d83768;
+      }
+
+      .glow-two {
+        bottom: -230px;
+        left: -120px;
+        background: #6a3a9e;
+      }
+
+      .stars {
+        position: absolute;
+        inset: 0;
+        opacity: 0.34;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle, rgba(255, 244, 237, 0.8) 0 1px, transparent 1.5px),
+          radial-gradient(circle, rgba(238, 73, 109, 0.55) 0 1px, transparent 1.5px);
+        background-position: 0 0, 31px 47px;
+        background-size: 83px 83px, 113px 113px;
+        -webkit-mask-image: linear-gradient(to bottom, black, transparent 88%);
+        mask-image: linear-gradient(to bottom, black, transparent 88%);
+      }
+
+      .opening-screen,
+      .message-shell,
+      .final-screen {
+        position: relative;
+        z-index: 2;
+        width: min(100%, 680px);
+      }
+
+      .opening-screen {
+        display: flex;
+        min-height: 590px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .opening-kicker,
+      .message-kicker,
+      .final-kicker {
+        margin: 0;
+        color: var(--gold);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.29em;
+        text-transform: uppercase;
+      }
+
+      .heart-button {
+        position: relative;
+        display: grid;
+        width: 130px;
+        height: 130px;
+        margin: 28px 0 24px;
+        place-items: center;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        cursor: pointer;
+      }
+
+      .heart-core {
+        position: relative;
+        z-index: 3;
+        color: var(--red);
+        filter: drop-shadow(0 0 18px rgba(238, 73, 109, 0.58));
+        font-size: 62px;
+        line-height: 1;
+        animation: heartbeat 1.55s ease-in-out infinite;
+      }
+
+      .heart-ring {
+        position: absolute;
+        inset: 18px;
+        border: 1px solid rgba(238, 73, 109, 0.34);
+        border-radius: 50%;
+        animation: ripple 2.5s ease-out infinite;
+      }
+
+      .ring-two {
+        animation-delay: 1.25s;
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-weight: 500;
+        letter-spacing: -0.045em;
+      }
+
+      .opening-screen h1 {
+        margin: 0;
+        font-size: clamp(42px, 8vw, 68px);
+        line-height: 1.03;
+      }
+
+      h1 em {
+        color: var(--red);
+        font-weight: 500;
+      }
+
+      .opening-copy {
+        max-width: 470px;
+        margin: 22px auto 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.75;
+      }
+
+      .primary-button,
+      .next-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 999px;
+        background: linear-gradient(135deg, var(--red), var(--red-deep));
+        box-shadow: 0 14px 36px rgba(185, 39, 83, 0.28);
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 700;
+        transition: transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .primary-button {
+        min-width: 190px;
+        min-height: 52px;
+        margin-top: 30px;
+        padding: 12px 24px;
+      }
+
+      .primary-button:hover,
+      .next-button:hover {
+        box-shadow: 0 18px 42px rgba(185, 39, 83, 0.38);
+        transform: translateY(-2px);
+      }
+
+      .message-shell {
+        padding: clamp(20px, 4vw, 28px);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: linear-gradient(145deg, rgba(38, 27, 49, 0.84), rgba(20, 15, 29, 0.88));
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.36), inset 0 1px rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+      }
+
+      .message-top {
+        display: flex;
+        justify-content: space-between;
+        color: rgba(249, 234, 228, 0.55);
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+      }
+
+      .progress-track {
+        width: 100%;
+        height: 2px;
+        margin: 14px 0 0;
+        overflow: hidden;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .progress-value {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--red-deep), var(--red), var(--gold));
+        box-shadow: 0 0 12px rgba(238, 73, 109, 0.72);
+        transition: width 450ms ease;
+      }
+
+      .message-card {
+        display: flex;
+        min-height: 430px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(32px, 7vw, 62px) clamp(8px, 5vw, 34px);
+        text-align: center;
+        animation: card-in 480ms ease both;
+      }
+
+      .message-emoji {
+        display: grid;
+        width: 72px;
+        height: 72px;
+        margin-bottom: 25px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.045);
+        box-shadow: 0 12px 38px rgba(0, 0, 0, 0.18);
+        font-size: 31px;
+      }
+
+      .message-card h1 {
+        max-width: 570px;
+        margin: 15px auto 22px;
+        font-size: clamp(38px, 7vw, 58px);
+        line-height: 1.05;
+      }
+
+      .message-body {
+        max-width: 535px;
+        color: var(--muted);
+        font-size: clamp(15px, 2.7vw, 17px);
+        line-height: 1.8;
+      }
+
+      .message-body strong {
+        color: var(--paper);
+        font-weight: 600;
+      }
+
+      .navigation {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+      }
+
+      .back-button {
+        min-height: 46px;
+        padding: 10px 14px;
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        cursor: pointer;
+        font-size: 12px;
+      }
+
+      .back-button:disabled {
+        cursor: default;
+        opacity: 0.25;
+      }
+
+      .next-button {
+        min-height: 48px;
+        padding: 11px 22px;
+      }
+
+      .final-screen {
+        padding: clamp(40px, 7vw, 66px) clamp(22px, 7vw, 58px);
+        border: 1px solid var(--line);
+        border-radius: 30px;
+        background: linear-gradient(145deg, rgba(39, 26, 49, 0.82), rgba(19, 14, 27, 0.92));
+        box-shadow: 0 35px 100px rgba(0, 0, 0, 0.4);
+        text-align: center;
+        backdrop-filter: blur(22px);
+      }
+
+      .final-heart {
+        margin: 20px 0 8px;
+        color: var(--red);
+        filter: drop-shadow(0 0 18px rgba(238, 73, 109, 0.52));
+        font-size: 48px;
+        animation: heartbeat 1.55s ease-in-out infinite;
+      }
+
+      .final-screen h1 {
+        margin: 0;
+        font-size: clamp(48px, 9vw, 76px);
+        line-height: 0.98;
+      }
+
+      .final-copy {
+        max-width: 540px;
+        margin: 28px auto 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .signature {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        margin-top: 24px;
+        color: var(--paper);
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 15px;
+        font-style: italic;
+      }
+
+      .signature strong {
+        color: var(--gold);
+        font-size: 17px;
+        font-weight: 500;
+      }
+
+      .reminder-box {
+        max-width: 520px;
+        margin: 30px auto 0;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+      }
+
+      .reminder-box > p {
+        margin: 0 0 12px;
+        color: rgba(249, 234, 228, 0.55);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .reminder-box button {
+        display: flex;
+        width: 100%;
+        min-height: 92px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 17px 20px;
+        border: 1px solid rgba(238, 73, 109, 0.28);
+        border-radius: 18px;
+        background: rgba(238, 73, 109, 0.08);
+        color: var(--paper);
+        cursor: pointer;
+        transition: background 180ms ease, transform 180ms ease;
+      }
+
+      .reminder-box button:hover {
+        background: rgba(238, 73, 109, 0.13);
+        transform: translateY(-1px);
+      }
+
+      .reminder-box button span {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 16px;
+        font-style: italic;
+        line-height: 1.45;
+      }
+
+      .reminder-box button small {
+        margin-top: 8px;
+        color: rgba(198, 174, 181, 0.58);
+        font-size: 9px;
+        letter-spacing: 0.05em;
+      }
+
+      .read-again {
+        margin-top: 18px;
+        border: 0;
+        border-bottom: 1px solid rgba(245, 199, 169, 0.34);
+        background: transparent;
+        color: var(--gold);
+        cursor: pointer;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      .floating-hearts {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        pointer-events: none;
+      }
+
+      .floating-hearts span {
+        position: absolute;
+        bottom: -30px;
+        color: rgba(238, 73, 109, 0.47);
+        animation: heart-rise linear infinite;
+      }
+
+      footer {
+        position: absolute;
+        right: 16px;
+        bottom: 18px;
+        left: 16px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        color: rgba(249, 234, 228, 0.32);
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.24em;
+      }
+
+      footer i {
+        color: rgba(238, 73, 109, 0.58);
+        font-size: 9px;
+      }
+
+      .scene-in {
+        animation: scene-in 650ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+      }
+
+      @keyframes heartbeat {
+        0%, 100% { transform: scale(1); }
+        12% { transform: scale(1.12); }
+        24% { transform: scale(1); }
+        36% { transform: scale(1.08); }
+        50% { transform: scale(1); }
+      }
+
+      @keyframes ripple {
+        0% { opacity: 0.65; transform: scale(0.6); }
+        100% { opacity: 0; transform: scale(1.5); }
+      }
+
+      @keyframes scene-in {
+        from { opacity: 0; transform: translateY(17px) scale(0.985); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+      }
+
+      @keyframes card-in {
+        from { opacity: 0; transform: translateX(14px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+
+      @keyframes heart-rise {
+        0% { opacity: 0; transform: translateY(0) rotate(0); }
+        15% { opacity: 1; }
+        85% { opacity: 0.75; }
+        100% { opacity: 0; transform: translateY(-110vh) rotate(35deg); }
+      }
+
+      @media (max-width: 560px) {
+        .love-page {
+          overflow-y: auto;
+          padding: 26px 13px 58px;
+        }
+
+        .opening-screen {
+          min-height: min(650px, calc(100svh - 84px));
+        }
+
+        .heart-button {
+          width: 110px;
+          height: 110px;
+          margin-top: 21px;
+        }
+
+        .heart-core {
+          font-size: 53px;
+        }
+
+        .opening-screen h1 {
+          font-size: clamp(39px, 12vw, 53px);
+        }
+
+        .message-shell {
+          padding: 18px 15px;
+          border-radius: 22px;
+        }
+
+        .message-top {
+          letter-spacing: 0.12em;
+        }
+
+        .message-card {
+          min-height: 430px;
+          padding: 34px 5px;
+        }
+
+        .message-card h1 {
+          font-size: clamp(35px, 11vw, 47px);
+        }
+
+        .message-body {
+          font-size: 15px;
+          line-height: 1.72;
+        }
+
+        .navigation {
+          align-items: stretch;
+        }
+
+        .back-button {
+          padding-right: 8px;
+          padding-left: 8px;
+        }
+
+        .next-button {
+          padding: 10px 17px;
+          font-size: 12px;
+        }
+
+        .final-screen {
+          padding: 36px 19px;
+          border-radius: 23px;
+        }
+
+        .final-screen h1 {
+          font-size: clamp(46px, 14vw, 62px);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="love-page" class="love-page">
+      <div class="night-glow glow-one" aria-hidden="true"></div>
+      <div class="night-glow glow-two" aria-hidden="true"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <div id="floating-hearts" class="floating-hearts" aria-hidden="true" hidden></div>
+
+      <section id="opening" class="opening-screen scene-in" aria-labelledby="opening-title">
+        <p class="opening-kicker">POUR MA GNANHI❤️</p>
+        <button id="heart-start" class="heart-button" aria-label="Ouvrir mon message" type="button">
+          <span class="heart-core">♥</span>
+          <span class="heart-ring"></span>
+          <span class="heart-ring ring-two"></span>
+        </button>
+        <h1 id="opening-title">
+          Attends deux minutes…<br />
+          <em>je déconne pas là.</em>
+        </h1>
+        <p class="opening-copy">
+          J’ai quelques trucs à te dire, et pour une fois je vais parler sérieusement jusqu’au bout.
+        </p>
+        <button id="start" class="primary-button" type="button">
+          Ok, je t’écoute <span aria-hidden="true">→</span>
+        </button>
+      </section>
+
+      <section id="messages" class="message-shell scene-in" aria-live="polite" hidden>
+        <div class="message-top">
+          <span id="counter">01 / 05</span>
+          <span>RIEN QUE POUR TOI</span>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress" class="progress-value" style="width: 20%"></div>
+        </div>
+        <article id="message-card" class="message-card">
+          <div id="emoji" class="message-emoji" aria-hidden="true"></div>
+          <p id="kicker" class="message-kicker"></p>
+          <h1 id="message-title"></h1>
+          <div id="message-body" class="message-body"></div>
+        </article>
+        <div class="navigation">
+          <button id="previous" class="back-button" type="button">← Revenir</button>
+          <button id="next" class="next-button" type="button">
+            <span id="next-label">Continue</span> <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="final" class="final-screen scene-in" aria-labelledby="final-title" hidden>
+        <p class="final-kicker">ET ÇA, C’EST PAS UNE BLAGUE</p>
+        <div class="final-heart" aria-hidden="true">♥</div>
+        <h1 id="final-title">Je t’aime,<br /><em>Ma Gnanhi❤️</em></h1>
+        <p class="final-copy">
+          Si un jour tu doutes, reviens lire ça. T’es importante pour moi et je veux faire les choses
+          bien avec toi. Je te promets pas d’être parfait, mais je te promets d’essayer, d’apprendre
+          et de faire les efforts qu’il faut pour nous.
+        </p>
+        <div class="signature">
+          <span>Ton amoureux,</span>
+          <strong>même quand il fait trop le con ❤️</strong>
+        </div>
+        <div class="reminder-box">
+          <p>Quand t’as besoin de l’entendre, appuie ici :</p>
+          <button id="reminder" type="button">
+            <span id="reminder-text"></span>
+            <small>Appuie encore pour un autre rappel</small>
+          </button>
+        </div>
+        <button id="restart" class="read-again" type="button">Relire depuis le début</button>
+      </section>
+
+      <footer>
+        <span>CARL</span><i>♥</i><span>MA GNANHI</span>
+      </footer>
+    </main>
+
+    <script>
+      const messages = [
+        {
+          kicker: "BON… ON VA ÊTRE HONNÊTE",
+          emoji: "😅",
+          title: "Je sais, je fais trop le con.",
+          body:
+            "Je rigole sur tout, je fais souvent le gars qui s’en fout et parfois je dis ou je fais des trucs sans réfléchir. Mais ça veut pas dire que je prends pas notre relation au sérieux. <strong>Toi, je te prends vraiment au sérieux.</strong>"
+        },
+        {
+          kicker: "MAIS DERRIÈRE TOUTES MES BLAGUES",
+          emoji: "❤️",
+          title: "La vérité, c’est que je t’aime.",
+          body:
+            "Je t’aime bien plus que je le montre. J’aime être avec toi, parler avec toi, te taquiner et te voir sourire. Même quand on se prend un peu la tête, au fond, je veux juste qu’on se comprenne et qu’on soit bien ensemble."
+        },
+        {
+          kicker: "ET JE VEUX TE LE PROUVER",
+          emoji: "🤝🏾",
+          title: "Je vais faire les efforts qu’il faut.",
+          body:
+            "Pas juste le dire aujourd’hui puis oublier demain. Je veux mieux t’écouter, mieux communiquer, faire attention à ce qui peut te blesser et te rassurer quand t’en as besoin. <strong>Les mots c’est bien, mais je veux surtout te le montrer.</strong>"
+        },
+        {
+          kicker: "JE VAIS PAS TE MENTIR",
+          emoji: "🙃",
+          title: "Je serai pas parfait.",
+          body:
+            "Je vais sûrement encore faire le con parfois, parce que bon… tu me connais. Mais je veux apprendre de mes erreurs, reconnaître quand j’ai tort et corriger ce que je dois corriger. <strong>Je veux pas te perdre pour des choses que je peux améliorer.</strong>"
+        },
+        {
+          kicker: "AU BOUT DU COMPTE",
+          emoji: "🫶🏾",
+          title: "C’est toi que je choisis.",
+          body:
+            "Avec ton caractère, tes qualités, tes défauts, tes humeurs… tout. T’es importante pour moi, beaucoup plus que je le dis. Merci d’être là, merci de me supporter et surtout merci d’être toi."
+        }
+      ];
+
+      const reminders = [
+        "Je t’aime pour de vrai. Pas seulement quand tout va bien. ❤️",
+        "Même quand je suis nul pour le montrer, tu comptes énormément pour moi.",
+        "Je vais faire les efforts, pas juste en parler.",
+        "T’es mon amour, ma Gnanhi, et je veux prendre soin de nous.",
+        "Derrière toutes mes blagues, mon amour pour toi est très sérieux."
+      ];
+
+      const page = document.querySelector("#love-page");
+      const opening = document.querySelector("#opening");
+      const messageScreen = document.querySelector("#messages");
+      const finalScreen = document.querySelector("#final");
+      const counter = document.querySelector("#counter");
+      const progress = document.querySelector("#progress");
+      const emoji = document.querySelector("#emoji");
+      const kicker = document.querySelector("#kicker");
+      const title = document.querySelector("#message-title");
+      const body = document.querySelector("#message-body");
+      const previous = document.querySelector("#previous");
+      const nextLabel = document.querySelector("#next-label");
+      const reminderText = document.querySelector("#reminder-text");
+      const floatingHearts = document.querySelector("#floating-hearts");
+
+      let step = 0;
+      let reminderIndex = 0;
+
+      function restartAnimation(element) {
+        element.classList.remove("scene-in");
+        void element.offsetWidth;
+        element.classList.add("scene-in");
+      }
+
+      function scrollToTop() {
+        page.scrollTo({ top: 0 });
+        window.scrollTo({ top: 0 });
+      }
+
+      function renderStep() {
+        const message = messages[step];
+        counter.textContent = `${String(step + 1).padStart(2, "0")} / ${String(messages.length).padStart(2, "0")}`;
+        progress.style.width = `${((step + 1) / messages.length) * 100}%`;
+        emoji.textContent = message.emoji;
+        kicker.textContent = message.kicker;
+        title.textContent = message.title;
+        body.innerHTML = message.body;
+        previous.disabled = step === 0;
+        nextLabel.textContent = step === messages.length - 1 ? "Lis la dernière chose" : "Continue";
+        const card = document.querySelector("#message-card");
+        card.style.animation = "none";
+        void card.offsetWidth;
+        card.style.animation = "";
+      }
+
+      function start() {
+        opening.hidden = true;
+        finalScreen.hidden = true;
+        messageScreen.hidden = false;
+        page.classList.remove("finished");
+        floatingHearts.hidden = true;
+        renderStep();
+        restartAnimation(messageScreen);
+        scrollToTop();
+      }
+
+      function finish() {
+        messageScreen.hidden = true;
+        finalScreen.hidden = false;
+        page.classList.add("finished");
+        floatingHearts.hidden = false;
+        reminderText.textContent = reminders[reminderIndex];
+        restartAnimation(finalScreen);
+        scrollToTop();
+      }
+
+      function reset() {
+        step = 0;
+        reminderIndex = 0;
+        messageScreen.hidden = true;
+        finalScreen.hidden = true;
+        floatingHearts.hidden = true;
+        opening.hidden = false;
+        page.classList.remove("finished");
+        restartAnimation(opening);
+        scrollToTop();
+      }
+
+      for (let index = 0; index < 16; index += 1) {
+        const heart = document.createElement("span");
+        heart.textContent = "♥";
+        heart.style.left = `${4 + ((index * 19) % 93)}%`;
+        heart.style.animationDelay = `${(index % 8) * 0.45}s`;
+        heart.style.animationDuration = `${5.4 + (index % 5) * 0.7}s`;
+        heart.style.fontSize = `${9 + (index % 4) * 3}px`;
+        floatingHearts.appendChild(heart);
+      }
+
+      document.querySelector("#heart-start").addEventListener("click", start);
+      document.querySelector("#start").addEventListener("click", start);
+      previous.addEventListener("click", () => {
+        if (step > 0) {
+          step -= 1;
+          renderStep();
+        }
+      });
+      document.querySelector("#next").addEventListener("click", () => {
+        if (step < messages.length - 1) {
+          step += 1;
+          renderStep();
+        } else {
+          finish();
+        }
+      });
+      document.querySelector("#reminder").addEventListener("click", () => {
+        reminderIndex = (reminderIndex + 1) % reminders.length;
+        reminderText.textContent = reminders[reminderIndex];
+      });
+      document.querySelector("#restart").addEventListener("click", reset);
+
+      reminderText.textContent = reminders[0];
+    </script>
+  </body>
+</html>
